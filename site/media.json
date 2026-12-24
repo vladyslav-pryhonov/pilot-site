@@ -1,0 +1,15 @@
+[
+ {"id": "hero", "alt": "shared.repeat.alt_1", "name": "Головне фото", "kind": "cutout", "rim": true, "files": [{"file": "vlad-480.webp", "w": 480, "h": 745}, {"file": "vlad-800.webp", "w": 800, "h": 1242}, {"file": "vlad-928.webp", "w": 928, "h": 1441}]},
+ {"id": "about", "alt": "shared.repeat.alt_1", "name": "Фото в блоці «Про мене»", "kind": "photo", "files": [{"file": "vlad-about-600.webp", "w": 600, "h": 750}, {"file": "vlad-about-1000.webp", "w": 1000, "h": 1250}]},
+ {"id": "about_page", "alt": "shared.repeat.alt_1", "name": "Фото на сторінці «Про мене»", "kind": "cutout", "files": [{"file": "vlad-pro-480.webp", "w": 480, "h": 640}, {"file": "vlad-pro-800.webp", "w": 800, "h": 1067}, {"file": "vlad-pro-1086.webp", "w": 1086, "h": 1448}]},
+ {"id": "case_laptop", "alt": "shared.repeat.alt_2", "name": "Ноутбук: кейс", "kind": "laptop", "files": [{"file": "case/honor-laptop.webp", "w": 1000, "h": 574}]},
+ {"id": "case_phone", "alt": "shared.repeat.alt_3", "name": "Телефон: кейс", "kind": "phone", "files": [{"file": "case/honor-phone.webp", "w": 300, "h": 612}]},
+ {"id": "demo_trainer", "name": "Демо: фітнес-тренер", "kind": "laptop", "files": [{"file": "case/demo-marta-koval.webp", "w": 1000, "h": 574}]},
+ {"id": "demo_barber", "name": "Демо: барбершоп", "kind": "laptop", "files": [{"file": "case/demo-kronos.webp", "w": 1000, "h": 574}]},
+ {"id": "demo_repair", "name": "Демо: ремонт і будівництво", "kind": "laptop", "files": [{"file": "case/demo-buddim-v3.webp", "w": 1000, "h": 574}]},
+ {"id": "demo_cabins", "name": "Демо: хатинки в горах", "kind": "laptop", "files": [{"file": "case/demo-karpaty.webp", "w": 1000, "h": 574}]},
+ {"id": "chat_1", "alt": "shared.repeat.alt_4", "name": "Переписка 1", "kind": "chat", "files": [{"file": "case/chat-1.webp", "w": 576, "h": 730}]},
+ {"id": "chat_2", "alt": "shared.repeat.alt_5", "name": "Переписка 2", "kind": "chat", "files": [{"file": "case/chat-2.webp", "w": 576, "h": 620}]},
+ {"id": "chat_3", "alt": "shared.repeat.alt_6", "name": "Переписка 3", "kind": "chat", "files": [{"file": "case/chat-3.webp", "w": 576, "h": 580}]},
+ {"id": "avatar", "name": "Аватар клієнта", "kind": "avatar", "files": [{"file": "case/avatar-bohdan.webp", "w": 120, "h": 120}]}
+]

@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-qVMZkhRpKhZYOLpSxTu6ORJx594d6gOMN4zw+/WV9Ig=' 'sha256-hfVlnF+W+cUyPhD4my9Nh5ljNu9xdp/PG0jrfmcpsr0=' https://www.googletagmanager.com https://connect.facebook.net https://*.plerdy.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com https://www.facebook.com https://*.plerdy.com; font-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://www.facebook.com https://connect.facebook.net https://*.plerdy.com; frame-src https://www.youtube-nocookie.com; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{t:home.meta.title_1}}</title>
+<meta name="description" content="{{a:home.meta.meta_1}}">
+<link rel="canonical" href="https://pryhonov.com/">
+<meta name="theme-color" content="#00291B">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<meta name="author" content="Vlad Pryhonov">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" href="img/favicon.png" sizes="64x64">
+<link rel="icon" type="image/png" href="img/icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="uk_UA">
+<meta property="og:site_name" content="Vlad Pryhonov">
+<meta property="og:title" content="{{a:home.meta.meta_2}}">
+<meta property="og:description" content="{{a:home.meta.meta_3}}">
+<meta property="og:url" content="https://pryhonov.com/">
+<meta property="og:image" content="https://pryhonov.com/img/{{o:cover}}.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{{a:home.meta.meta_4}}">
+<meta name="twitter:image" content="https://pryhonov.com/img/{{o:cover}}.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{a:home.meta.meta_5}}">
+<meta name="twitter:description" content="{{a:home.meta.meta_6}}">
+<link rel="preload" as="font" type="font/woff2" href="fonts/onest-400-cyrillic.woff2" crossorigin>
+<link rel="stylesheet" href="css/fonts.css?v=20261217b">
+<link rel="preload" as="image" href="img/{{m:hero|w800}}" imagesrcset="img/{{m:hero|w480}} 480w, img/{{m:hero|w800}} 800w, img/{{m:hero|w928}} 928w" imagesizes="(min-width: 960px) 720px, 92vw" fetchpriority="high">
+
+<script>
+  /* Анти-фреймінг (захист від clickjacking: заголовка X-Frame-Options на GitHub Pages нема) */
+  if (window.top !== window.self) { try { window.top.location.href = window.self.location.href; } catch (e) { document.documentElement.style.display = 'none'; } }
+  /* .js вмикає початкові стани анімацій; .ready знімає їх. Якщо GSAP не завантажився – через 2.5 с усе показується. */
+  document.documentElement.classList.add('js');
+  setTimeout(function () { document.documentElement.classList.add('ready'); }, 2500);
+  /* Якщо js/case.js не завантажився – блоки, що з'являються при прокрутці, показуються через 6 с */
+  setTimeout(function () { document.documentElement.classList.add('reveal-fallback'); }, 6000);
+</script>
+<link rel="stylesheet" href="css/tokens.css?v=20261217b">
+<link rel="stylesheet" href="css/base.css?v=20261217b">
+<link rel="stylesheet" href="css/components.css?v=20261217b">
+<link rel="stylesheet" href="css/header.css?v=20261217b">
+<link rel="stylesheet" href="css/hero.css?v=20261217b">
+<link rel="stylesheet" href="css/case.css?v=20261217b">
+<link rel="stylesheet" href="css/process.css?v=20261217b">
+<link rel="stylesheet" href="css/sections.css?v=20261217b">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://pryhonov.com/#website",
+      "url": "https://pryhonov.com/",
+      "name": "Vlad Pryhonov",
+      "inLanguage": "uk",
+      "publisher": {
+        "@id": "https://pryhonov.com/#person"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://pryhonov.com/#person",
+      "name": {{j:home.meta.ld_1}},
+      "alternateName": [
+        "Vlad Pryhonov",
+        {{j:home.meta.ld_2}}
+      ],
+      "jobTitle": {{j:home.meta.ld_3}},
+      "url": "https://pryhonov.com/",
+      "image": "https://pryhonov.com/img/{{m:about|w1000}}",
+      "telephone": "{{q:contacts.phone}}",
+      "knowsLanguage": "uk",
+      "knowsAbout": [
+        {{j:home.meta.ld_4}},
+        {{j:home.meta.ld_5}},
+        {{j:home.meta.ld_6}},
+        {{j:shared.footer.p_1}},
+        {{j:home.meta.ld_7}}
+      ],
+      "sameAs": [
+        "{{q:contacts.telegram}}",
+        "{{q:contacts.instagram}}",
+        "{{q:contacts.threads}}",
+        "{{q:contacts.linkedin}}"
+      ],
+      "worksFor": {
+        "@id": "https://pryhonov.com/#service"
+      }
+    },
+    {
+      "@type": "ProfessionalService",
+      "@id": "https://pryhonov.com/#service",
+      "name": {{j:home.meta.ld_8}},
+      "url": "https://pryhonov.com/",
+      "logo": "https://pryhonov.com/img/icon-512.png",
+      "image": "https://pryhonov.com/img/{{o:cover}}.jpg",
+      "description": {{j:home.meta.ld_9}},
+      "serviceType": {{j:shared.repeat.ld_1}},
+      "areaServed": {
+        "@type": "Country",
+        "name": {{j:shared.repeat_meta.ld_1}}
+      },
+      "availableLanguage": "uk",
+      "priceRange": {{j:home.top.span_7}},
+      "telephone": "{{q:contacts.phone}}",
+      "founder": {
+        "@id": "https://pryhonov.com/#person"
+      },
+      "sameAs": [
+        "{{q:contacts.telegram}}",
+        "{{q:contacts.instagram}}",
+        "{{q:contacts.threads}}",
+        "{{q:contacts.linkedin}}"
+      ],
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "customer support",
+        "telephone": "{{q:contacts.phone}}",
+        "url": "{{q:contacts.telegram}}",
+        "availableLanguage": "uk"
+      },
+      "makesOffer": [
+        {
+          "@type": "Offer",
+          "name": {{j:home.meta.ld_10}},
+          "url": "https://pryhonov.com/shvydkyi-tarif/",
+          "priceCurrency": "USD",
+          "price": "{{n:price.fast.landing}}",
+          "priceSpecification": {
+            "@type": "PriceSpecification",
+            "priceCurrency": "USD",
+            "minPrice": {{n:price.fast.landing}}
+          },
+          "description": {{j:home.meta.ld_11}},
+          "itemOffered": {
+            "@type": "Service",
+            "name": {{j:shared.repeat.ld_2}}
+          }
+        },
+        {
+          "@type": "Offer",
+          "name": {{j:home.meta.ld_12}},
+          "url": "https://pryhonov.com/osobystyi-tarif/",
+          "priceCurrency": "USD",
+          "price": "{{n:price.personal.landing}}",
+          "priceSpecification": {
+            "@type": "PriceSpecification",
+            "priceCurrency": "USD",
+            "minPrice": {{n:price.personal.landing}}
+          },
+          "description": {{j:home.meta.ld_13}},
+          "itemOffered": {
+            "@type": "Service",
+            "name": {{j:shared.repeat.ld_3}}
+          }
+        }
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://pryhonov.com/#webpage",
+      "url": "https://pryhonov.com/",
+      "name": {{j:home.meta.title_1}},
+      "inLanguage": "uk",
+      "isPartOf": {
+        "@id": "https://pryhonov.com/#website"
+      },
+      "about": {
+        "@id": "https://pryhonov.com/#service"
+      },
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://pryhonov.com/img/{{o:cover}}.jpg",
+        "width": 1200,
+        "height": 630
+      },
+      "dateModified": "2026-11-16"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://pryhonov.com/#faq",
+      "isPartOf": {
+        "@id": "https://pryhonov.com/#webpage"
+      },
+      "inLanguage": "uk",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": {{j:shared.repeat.summary_1}},
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": {{j:home.faq.p_1}}
+          }
+        },
+        {
+          "@type": "Question",
+          "name": {{j:home.faq.summary_1}},
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": {{j:home.faq.p_2}}
+          }
+        },
+        {
+          "@type": "Question",
+          "name": {{j:shared.repeat_faq.summary_1}},
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": {{j:home.faq.p_3}}
+          }
+        },
+        {
+          "@type": "Question",
+          "name": {{j:home.faq.summary_2}},
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": {{j:home.faq.p_4}}
+          }
+        },
+        {
+          "@type": "Question",
+          "name": {{j:home.faq.summary_3}},
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": {{j:home.faq.p_5}}
+          }
+        },
+        {
+          "@type": "Question",
+          "name": {{j:home.faq.summary_4}},
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": {{j:home.faq.p_6}}
+          }
+        },
+        {
+          "@type": "Question",
+          "name": {{j:home.faq.summary_5}},
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": {{j:home.faq.p_7}}
+          }
+        },
+        {
+          "@type": "Question",
+          "name": {{j:home.faq.summary_6}},
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": {{j:home.faq.p_8}}
+          }
+        },
+        {
+          "@type": "Question",
+          "name": {{j:home.faq.summary_7}},
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": {{j:home.faq.p_9}}
+          }
+        },
+        {
+          "@type": "Question",
+          "name": {{j:home.faq.summary_8}},
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": {{j:home.faq.p_10}}
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">{{t:shared.repeat_page.a_1}}</a>
+
+<header class="site-header" id="header">
+  <div class="wrap site-header__bar">
+    <a class="brand" href="#top" aria-label="{{a:home.header.aria_1}}">
+      <img src="img/logo.svg" alt="Vlad Pryhonov" width="99" height="34">
+    </a>
+    <nav class="site-nav" aria-label="{{a:shared.header.aria_1}}">
+      <a href="#cases">{{t:shared.header.a_1}}</a>
+      <a href="#process">{{t:home.header.a_1}}</a>
+      <a href="skilky-koshtuye-sait/">{{t:shared.header.a_2}}</a>
+      <a href="#faq">{{t:home.header.a_2}}</a>
+    </nav>
+    <a class="site-phone" href="tel:{{v:contacts.phone}}">{{v:contacts.phone|show}}</a>
+    <a class="btn btn--outline-orange btn--sm site-cta" id="headerCta" href="#contact" data-track="cta_header" aria-label="{{a:shared.header.aria_2}}"><span class="site-cta__full">{{t:shared.header.aria_2}}</span><span class="site-cta__short">{{t:shared.header.span_1}}</span></a>
+    <button class="burger" type="button" id="burger" aria-expanded="false" aria-controls="mobileMenu" aria-label="{{a:shared.header.aria_3}}"><span></span></button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu" hidden>
+    <a href="#cases">{{t:shared.header.a_1}}</a>
+    <a href="#process">{{t:home.header.a_3}}</a>
+    <a href="skilky-koshtuye-sait/">{{t:shared.header.a_2}}</a>
+    <a href="#faq">{{t:home.header.a_4}}</a>
+    <a href="pidtrymka-saitu/">{{t:shared.header.a_3}}</a>
+    <a href="pro-mene/">{{t:shared.header.a_4}}</a>
+    <a class="mobile-menu__phone" href="tel:{{v:contacts.phone}}">{{v:contacts.phone|show}}</a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <canvas class="hero__veins" aria-hidden="true"></canvas>
+
+    <div class="wrap hero__inner">
+      <div class="hero__copy">
+        <p class="queue-badge" id="queueBadge" role="status" data-intro hidden></p>
+        <h1 class="hero__title" id="hero-title" data-split data-intro>{{t:home.top.h1_1}}</h1>
+        <p class="hero__lead" data-intro>{{t:home.top.p_1}}</p>
+
+        <div class="hero__actions" data-intro>
+        <div class="tariff" role="radiogroup" aria-label="{{a:home.top.aria_1}}">
+          <label class="tariff__opt">
+            <input type="radio" name="tariff" value="personal">
+            <span class="tariff__box chamfer chamfer-sm">
+              <span class="tariff__name">{{t:home.top.span_1}}</span>
+              <span class="tariff__how">{{t:home.top.span_2}}</span>
+              <span class="tariff__price">{{t:home.top.span_3}}</span>
+              <span class="tariff__term">{{t:home.top.span_4}}</span>
+            </span>
+          </label>
+          <label class="tariff__opt">
+            <input type="radio" name="tariff" value="fast">
+            <span class="tariff__box chamfer chamfer-sm">
+              <span class="tariff__name">{{t:home.top.span_5}}</span>
+              <span class="tariff__how">{{t:home.top.span_6}}</span>
+              <span class="tariff__price">{{t:home.top.span_7}}</span>
+              <span class="tariff__term">{{t:home.top.span_8}}</span>
+            </span>
+          </label>
+        </div>
+
+        <div class="hero__cta">
+          <span class="cta-glow"><a class="btn btn--primary btn--charge" href="#contact" id="heroCta" data-track="cta_hero">{{t:home.top.a_1}}</a></span>
+        </div>
+        </div>
+      </div>
+
+      <div class="hero__stage" data-intro-photo>
+        <p class="hero__mark" aria-hidden="true" data-intro-mark>{{t:home.top.p_2}}</p>
+        <div class="hero__photo">
+          <img src="img/{{m:hero|w800}}"
+               srcset="img/{{m:hero|w480}} 480w, img/{{m:hero|w800}} 800w, img/{{m:hero|w928}} 928w"
+               sizes="(min-width: 960px) 720px, 92vw"
+               width="928" height="1441" fetchpriority="high"
+               alt="{{a:shared.repeat.alt_1}}">
+        </div>
+      </div>
+
+      <ul class="hero__facts" aria-label="{{a:home.top.aria_2}}">
+        <li><b>{{t:home.top.b_1}}</b><span>{{t:home.top.span_9}}</span></li>
+        <li><b>1</b><span>{{t:home.top.span_10}}</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ЗАГЛУШКИ: наступні блоки будуються по черзі; якорі працюють вже зараз -->
+  <!-- КЕЙС: єдиний реальний проєкт – Honor Code. Цифри (замовлення, трафік) додати, коли клієнт їх дасть: вигадувати не можна -->
+  <section class="section section--deep" id="cases" aria-labelledby="case-title">
+    <div class="wrap">
+      <header class="section-head reveal">
+        <h2 id="case-title">{{t:home.cases.h2_1}}</h2>
+        <p class="section-head__lead">{{t:home.cases.p_1}}</p>
+      </header>
+
+      <div class="case__grid">
+        <!-- Мокап стоїть у DOM першим: на мобільному порядок «заголовок, підзаголовок, мокап, розбір»; на десктопі колонки задано в case.css -->
+        <figure class="case__visual reveal">
+          <img class="case__laptop" src="img/{{m:case_laptop|w1000}}" width="1000" height="574" loading="lazy" alt="{{a:shared.repeat.alt_2}}">
+          <img class="case__phone" src="img/{{m:case_phone|w300}}" width="300" height="612" loading="lazy" alt="{{a:shared.repeat.alt_3}}">
+        </figure>
+
+        <div class="case__info reveal">
+          <dl class="case__rows">
+            <div><dt>{{t:home.cases.dt_1}}</dt><dd>{{t:shared.repeat.dd_1}}</dd></div>
+            <div><dt>{{t:home.cases.dt_2}}</dt><dd>{{t:shared.repeat.dd_2}}</dd></div>
+            <div><dt>{{t:home.cases.dt_3}}</dt><dd>{{t:shared.repeat.dd_3}}</dd></div>
+          </dl>
+          <ul class="case__tags" aria-label="{{a:home.cases.aria_1}}">
+            <li class="chip">{{t:home.cases.li_1}}</li>
+            <li class="chip">{{t:home.cases.li_2}}</li>
+            <li class="chip">{{t:home.cases.li_3}}</li>
+            <li class="chip">{{t:shared.repeat.li_1}}</li>
+            <li class="chip">{{t:home.cases.li_4}}</li>
+          </ul>
+          <a class="btn btn--ghost" href="https://honorcode.com.ua" target="_blank" rel="noopener">{{t:home.cases.a_1}}</a>
+          <a class="btn btn--ghost" href="keis-honor-code/" data-track="case_more">{{t:home.cases.a_2}}</a>
+        </div>
+      </div>
+
+      <div class="proof">
+        <blockquote class="quote chamfer reveal">
+          <p>{{t:shared.repeat.p_1}}</p>
+          <footer>
+            <img class="chamfer chamfer-sm" src="img/{{m:avatar|w120}}" width="120" height="120" loading="lazy" alt="">
+            <div><b>{{t:home.cases.b_1}}</b><span>{{t:home.cases.span_1}}</span></div>
+          </footer>
+        </blockquote>
+
+        <div class="proof__shots reveal">
+        <div class="shots" role="group" aria-label="{{a:shared.repeat.aria_1}}">
+          <button class="shot chamfer chamfer-sm" type="button" data-shot="img/{{m:chat_1|w576}}" data-alt="{{a:shared.repeat.attr_1}}">
+            <img src="img/{{m:chat_1|w576}}" width="576" height="{{m:chat_1|h}}" loading="lazy" alt="{{a:shared.repeat.alt_4}}">
+          </button>
+          <button class="shot chamfer chamfer-sm" type="button" data-shot="img/{{m:chat_2|w576}}" data-alt="{{a:shared.repeat.attr_2}}">
+            <img src="img/{{m:chat_2|w576}}" width="576" height="{{m:chat_2|h}}" loading="lazy" alt="{{a:shared.repeat.alt_5}}">
+          </button>
+          <button class="shot chamfer chamfer-sm" type="button" data-shot="img/{{m:chat_3|w576}}" data-alt="{{a:shared.repeat.attr_3}}">
+            <img src="img/{{m:chat_3|w576}}" width="576" height="{{m:chat_3|h}}" loading="lazy" alt="{{a:shared.repeat.alt_6}}">
+          </button>
+        </div>
+        <p class="shots__note label">{{t:shared.repeat.p_2}}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ДЕМО-ПРОЄКТИ: не реальні клієнти, тому подані як «приклади першого екрана» з позначкою «Демо». Без відгуків і цифр -->
+  <section class="section" id="examples" aria-labelledby="examples-title">
+    <div class="wrap">
+      <header class="section-head reveal">
+        <h2 id="examples-title">{{t:home.examples.h2_1}}</h2>
+        <p class="section-head__lead">{{t:shared.repeat.p_3}}</p>
+      </header>
+
+      <ul class="demos">
+        <li class="demo chamfer reveal">
+          <a class="demo__shot" href="https://vladyslav-pryhonov.github.io/marta-koval/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+            <img src="img/{{m:demo_trainer|w1000}}" width="1000" height="574" loading="lazy" alt="">
+          </a>
+          <div class="demo__meta"><span class="demo__tag">{{t:home.examples.span_1}}</span><span class="label">{{t:shared.repeat_examples.span_1}}</span></div>
+          <h3>{{t:shared.repeat_examples.h3_1}}</h3>
+          <p>{{t:shared.repeat.p_4}}</p>
+          <a class="demo__link" href="https://vladyslav-pryhonov.github.io/marta-koval/" target="_blank" rel="noopener">{{t:shared.repeat.a_1}}</a>
+        </li>
+        <li class="demo chamfer reveal">
+          <a class="demo__shot" href="https://vladyslav-pryhonov.github.io/kronos-barber/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+            <img src="img/{{m:demo_barber|w1000}}" width="1000" height="574" loading="lazy" alt="">
+          </a>
+          <div class="demo__meta"><span class="demo__tag">{{t:home.examples.span_2}}</span><span class="label">{{t:shared.repeat_examples.span_2}}</span></div>
+          <h3>{{t:shared.repeat_examples.h3_2}}</h3>
+          <p>{{t:shared.repeat.p_5}}</p>
+          <a class="demo__link" href="https://vladyslav-pryhonov.github.io/kronos-barber/" target="_blank" rel="noopener">{{t:shared.repeat.a_2}}</a>
+        </li>
+        <li class="demo chamfer reveal">
+          <a class="demo__shot" href="https://vladyslav-pryhonov.github.io/buddim-demo/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+            <img src="img/{{m:demo_repair|w1000}}" width="1000" height="575" loading="lazy" alt="">
+          </a>
+          <div class="demo__meta"><span class="demo__tag">{{t:home.examples.span_3}}</span><span class="label">{{t:shared.repeat_examples.span_3}}</span></div>
+          <h3>{{t:shared.repeat_examples.h3_3}}</h3>
+          <p>{{t:shared.repeat.p_6}}</p>
+          <a class="demo__link" href="https://vladyslav-pryhonov.github.io/buddim-demo/" target="_blank" rel="noopener">{{t:shared.repeat.a_3}}</a>
+        </li>
+        <li class="demo chamfer reveal">
+          <a class="demo__shot" href="https://vladyslav-pryhonov.github.io/vydpochynok-v-Karpatah/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+            <img src="img/{{m:demo_cabins|w1000}}" width="1000" height="574" loading="lazy" alt="">
+          </a>
+          <div class="demo__meta"><span class="demo__tag">{{t:home.examples.span_4}}</span><span class="label">{{t:shared.repeat_examples.span_4}}</span></div>
+          <h3>{{t:shared.repeat_examples.h3_4}}</h3>
+          <p>{{t:shared.repeat.p_7}}</p>
+          <a class="demo__link" href="https://vladyslav-pryhonov.github.io/vydpochynok-v-Karpatah/" target="_blank" rel="noopener">{{t:shared.repeat.a_4}}</a>
+        </li>
+      </ul>
+      <p class="demos__more reveal">{{t:home.examples.p_1}}</p>
+    </div>
+  </section>
+
+  <!-- ПРОЦЕС: 4 кроки. Терміни відповідають тарифам (Швидкий від 7 днів, Особистий від 14) -->
+  <section class="section section--deep" id="process" aria-labelledby="process-title">
+    <div class="wrap">
+      <header class="section-head reveal">
+        <h2 id="process-title">{{t:home.process.h2_1}}</h2>
+        <p class="section-head__lead">{{t:home.process.p_1}}</p>
+      </header>
+
+      <ol class="steps reveal">
+        <li class="step">
+          <span class="step__node" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 4h14a2 2 0 012 2v9a2 2 0 01-2 2h-8l-5 4v-4H5a2 2 0 01-2-2V6a2 2 0 012-2z"/><path d="M8 9h8M8 12.5h5"/></svg></span>
+          <h3>{{t:home.process.h3_1}}</h3>
+          <p>{{t:home.process.p_2}}</p>
+          <p class="step__meta">{{t:home.process.p_3}}</p>
+        </li>
+        <li class="step step--hook">
+          <span class="step__node" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/></svg></span>
+          <h3>{{t:home.process.h3_2}}</h3>
+          <span class="step__tag" data-queue-text="{{a:home.process.attr_1}}">{{t:home.process.span_1}}</span>
+          <p data-queue-text="{{a:home.process.attr_2}}">{{t:home.process.p_4}}</p>
+          <p class="step__meta">{{t:home.process.p_5}}</p>
+        </li>
+        <li class="step">
+          <span class="step__node" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg></span>
+          <h3>{{t:home.process.h3_3}}</h3>
+          <p>{{t:shared.repeat.p_8}}</p>
+          <p class="step__meta">{{t:home.process.p_6}}</p>
+        </li>
+        <li class="step">
+          <span class="step__node" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M14 9l2 2"/></svg></span>
+          <h3>{{t:home.process.h3_4}}</h3>
+          <p>{{t:home.process.p_7}}</p>
+          <p class="step__meta">{{t:home.process.p_8}}</p>
+        </li>
+      </ol>
+
+      <div class="process__cta reveal">
+        <p data-queue-text="{{a:home.process.attr_3}}">{{t:home.process.p_9}}</p>
+        <a class="btn btn--primary" href="#contact" data-track="cta_process">{{t:home.process.a_1}}</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ПРО МЕНЕ: довіра до людини. Відео-слот вимкнений, доки в data-youtube немає ID ролика (див. js/site.js) -->
+  <section class="section" id="about" aria-labelledby="about-title">
+    <div class="wrap about">
+      <div class="about__media reveal">
+        <div class="about__frame" id="aboutVideo" data-youtube="">
+          <!-- Цей кадр = постер відео-звернення (нове фото не потрібне). Кнопка ▶ з'явиться, коли в data-youtube (або CFG.youtube у js/site.js) буде ID ролика -->
+          <img src="img/{{m:about|w1000}}" srcset="img/{{m:about|w600}} 600w, img/{{m:about|w1000}} 1000w" sizes="(min-width: 960px) 420px, 80vw" width="1000" height="1250" loading="lazy" alt="{{a:shared.repeat.alt_1}}">
+          <button class="about__play" type="button" hidden aria-label="{{a:home.about.aria_1}}"><span aria-hidden="true">▶</span></button>
+        </div>
+      </div>
+      <div class="about__copy reveal">
+        <h2 id="about-title">{{t:home.about.h2_1}}</h2>
+        <p class="about__lead">{{t:home.about.p_1}}</p>
+        <ul class="about__points">
+          <li>{{t:home.about.li_1}}</li>
+          <li>{{t:home.about.li_2}}</li>
+          <li>{{t:home.about.li_3}}</li>
+        </ul>
+        <p class="about__more"><a class="btn btn--ghost btn--sm" href="pro-mene/" data-track="about_more">{{t:home.about.a_1}}</a></p>
+        <ul class="social" aria-label="{{a:home.about.aria_2}}">
+          <li><a href="{{v:contacts.telegram}}" target="_blank" rel="noopener" aria-label="Telegram" data-track="telegram_click"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 4L1.5 11l6 2.2L9.5 20l3-4 5 3.8z"/><path d="M7.5 13.2L17.5 6.5"/></svg></a></li>
+          <li><a href="{{v:contacts.instagram}}" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".9" fill="currentColor" stroke="none"/></svg></a></li>
+          <li><a href="{{v:contacts.threads}}" target="_blank" rel="noopener" aria-label="Threads"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 7.5c-1.333-3-3.667-4.5-7-4.5-5 0-8 2.5-8 9s3.5 9 8 9 7-3 7-5-1-5-7-5c-2.5 0-3 1.25-3 2.5 0 1.5 1 2.5 2.5 2.5 2.5 0 3.5-1.5 3.5-5s-2-4-3-4-1.833.333-2.5 1"/></svg></a></li>
+          <li><a href="{{v:contacts.linkedin}}?locale=uk" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 10v7M8 6.6v.01M12 17v-4.5a2.5 2.5 0 015 0V17M12 10v7"/></svg></a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ЦІНА: спершу цінність і умови, потім два тарифи (вибраний у hero підсвічується, js/site.js). Ціни: Швидкий від $600/$1000, Особистий від $800/$1300 -->
+  <section class="section section--deep" id="price" aria-labelledby="price-title">
+    <div class="wrap">
+      <header class="section-head reveal">
+        <h2 id="price-title">{{t:home.price.h2_1}}</h2>
+        <p class="section-head__lead">{{t:home.price.p_1}}</p>
+      </header>
+
+      <ul class="values reveal" aria-label="{{a:home.price.aria_1}}">
+        <li><b>{{t:home.price.b_1}}</b><span>{{t:shared.repeat.span_1}}</span></li>
+        <li><b>{{t:home.price.b_2}}</b><span>{{t:home.price.span_1}}</span></li>
+        <li><b>{{t:home.price.b_3}}</b><span>{{t:home.price.span_2}}</span></li>
+        <li><b>{{t:home.price.b_4}}</b><span>{{t:home.price.span_3}}</span></li>
+        <li><b>{{t:home.price.b_5}}</b><span>{{t:shared.repeat.span_2}}</span></li>
+        <li><b>{{t:home.price.b_6}}</b><span>{{t:home.price.span_4}}</span></li>
+        <li><b>{{t:home.price.b_7}}</b><span>{{t:home.price.span_5}}</span></li>
+        <li><b>{{t:home.price.b_8}}</b><span>{{t:shared.repeat.span_3}}</span></li>
+        <li><b>{{t:shared.repeat_price.b_1}}</b><span>{{t:shared.repeat.span_4}}</span></li>
+      </ul>
+
+      <!-- ШВИДКІСТЬ: цифри цього сайту з Google PageSpeed (вимір. листопад 2026; після публікації перевірити й за потреби оновити). Не гарантія, а ціль тарифу «Швидкий» -->
+      <div class="speed reveal" aria-labelledby="speed-title">
+        <h3 class="plans__title" id="speed-title">{{t:home.price.h3_1}}</h3>
+        <p class="speed__lead">{{t:home.price.p_2}}</p>
+        <ul class="speed__grid">
+          <li class="speed__item chamfer chamfer-sm"><b class="speed__num">{{t:home.price.b_9}}</b><span class="speed__name">{{t:shared.repeat.span_5}}</span></li>
+          <li class="speed__item chamfer chamfer-sm"><b class="speed__num">{{t:home.price.b_10}}</b><span class="speed__name">{{t:shared.repeat.span_6}}</span></li>
+          <li class="speed__item chamfer chamfer-sm"><b class="speed__num">{{t:home.price.b_11}}</b><span class="speed__name">{{t:home.price.span_6}}</span></li>
+          <li class="speed__item chamfer chamfer-sm"><b class="speed__num">{{t:home.price.b_12}}</b><span class="speed__name">{{t:home.price.span_7}}</span></li>
+          <li class="speed__item chamfer chamfer-sm"><b class="speed__num">{{t:home.price.b_13}}</b><span class="speed__name">{{t:home.price.span_8}}</span></li>
+        </ul>
+        <p class="speed__note">{{t:home.price.p_3}}</p>
+      </div>
+
+      <h3 class="plans__title reveal">{{t:home.price.h3_2}}</h3>
+      <div class="plans">
+        <article class="plan chamfer chamfer-sm reveal" data-plan="personal">
+          <h3>{{t:home.price.h3_3}}</h3>
+          <p class="plan__how">{{t:home.price.p_4}}</p>
+          <dl class="plan__prices">
+            <div><dt>{{t:home.price.dt_1}}</dt><dd>{{t:shared.repeat_price.dd_1}}</dd></div>
+            <div><dt>{{t:home.price.dt_2}}</dt><dd>{{t:shared.repeat_price.dd_2}}</dd></div>
+          </dl>
+          <p class="plan__term">{{t:home.price.p_5}}</p>
+          <ul class="plan__list">
+            <li>{{t:home.price.li_1}}</li>
+            <li>{{t:home.price.li_2}}</li>
+            <li>{{t:home.price.li_3}}</li>
+          </ul>
+          <div class="plan__actions">
+            <button type="button" class="btn btn--ghost btn--sm plan__pick" data-pick="personal" aria-pressed="false">{{t:home.price.button_1}}</button>
+            <a class="btn btn--ghost btn--sm plan__more" href="osobystyi-tarif/" data-track="plan_more_personal">{{t:home.price.a_1}}</a>
+          </div>
+        </article>
+        <article class="plan chamfer chamfer-sm reveal" data-plan="fast">
+          <h3>{{t:home.price.h3_4}}</h3>
+          <p class="plan__how">{{t:home.price.p_6}}</p>
+          <dl class="plan__prices">
+            <div><dt>{{t:home.price.dt_3}}</dt><dd>{{t:shared.repeat_price.dd_3}}</dd></div>
+            <div><dt>{{t:home.price.dt_4}}</dt><dd>{{t:shared.repeat_price.dd_4}}</dd></div>
+          </dl>
+          <p class="plan__term">{{t:home.price.p_7}}</p>
+          <ul class="plan__list">
+            <li>{{t:home.price.li_4}}</li>
+            <li>{{t:home.price.li_5}}</li>
+          </ul>
+          <div class="plan__actions">
+            <button type="button" class="btn btn--ghost btn--sm plan__pick" data-pick="fast" aria-pressed="false">{{t:home.price.button_2}}</button>
+            <a class="btn btn--ghost btn--sm plan__more" href="shvydkyi-tarif/" data-track="plan_more_fast">{{t:home.price.a_2}}</a>
+          </div>
+        </article>
+      </div>
+      <!-- ПІДТРИМКА ПІСЛЯ ЗАПУСКУ: абонементи (ціни збігаються з /pidtrymka-saitu/, dev/build-pages.py: SUPPORT і HOURLY) -->
+      <div class="support reveal" aria-labelledby="support-title">
+        <h3 class="plans__title" id="support-title">{{t:home.price.h3_5}}</h3>
+        <p class="speed__lead">{{t:home.price.p_8}}</p>
+        <div class="plans plans--3">
+          <article class="plan chamfer chamfer-sm">
+            <h3>{{t:home.price.h3_6}}</h3>
+            <p class="plan__how">{{t:shared.repeat.p_9}}</p>
+            <dl class="plan__prices"><div><dt>{{t:home.price.dt_5}}</dt><dd>{{v:plan.1.price}}</dd></div></dl>
+            <ul class="plan__list"><li>{{t:home.price.li_6}}</li><li>{{t:shared.repeat.li_2}}</li><li>{{t:shared.repeat.li_3}}</li></ul>
+          </article>
+          <article class="plan chamfer chamfer-sm">
+            <h3>{{t:home.price.h3_7}}</h3>
+            <p class="plan__how">{{t:shared.repeat.p_10}}</p>
+            <dl class="plan__prices"><div><dt>{{t:home.price.dt_6}}</dt><dd>{{v:plan.2.price}}</dd></div></dl>
+            <ul class="plan__list"><li>{{t:home.price.li_7}}</li><li>{{t:home.price.li_8}}</li><li>{{t:shared.repeat.li_4}}</li></ul>
+          </article>
+          <article class="plan chamfer chamfer-sm">
+            <h3>{{t:home.price.h3_8}}</h3>
+            <p class="plan__how">{{t:shared.repeat.p_11}}</p>
+            <dl class="plan__prices"><div><dt>{{t:home.price.dt_7}}</dt><dd>{{v:plan.3.price}}</dd></div></dl>
+            <ul class="plan__list"><li>{{t:home.price.li_9}}</li><li>{{t:home.price.li_10}}</li><li>{{t:home.price.li_11}}</li></ul>
+          </article>
+        </div>
+        <p class="speed__note">{{t:home.price.p_9}}</p>
+      </div>
+      <div class="plans__foot reveal">
+        <p>{{t:home.price.p_10}}</p>
+        <a class="btn btn--primary" href="#contact" data-track="cta_price">{{t:home.price.a_3}}</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ: відповіді на заперечення перед заявкою. <details name="faq"> – без JS, відкрите питання закриває інші -->
+  <section class="section" id="faq" aria-labelledby="faq-title">
+    <div class="wrap faq">
+      <header class="section-head reveal">
+        <h2 id="faq-title">{{t:home.faq.h2_1}}</h2>
+      </header>
+      <div class="faq__layout">
+      <div class="faq__list reveal">
+        <details name="faq" class="qa chamfer chamfer-sm" open>
+          <summary>{{t:shared.repeat.summary_1}}</summary>
+          <p>{{t:home.faq.p_1}}</p>
+        </details>
+        <details name="faq" class="qa chamfer chamfer-sm">
+          <summary>{{t:home.faq.summary_1}}</summary>
+          <p>{{t:home.faq.p_2}}</p>
+        </details>
+        <details name="faq" class="qa chamfer chamfer-sm">
+          <summary>{{t:shared.repeat_faq.summary_1}}</summary>
+          <p>{{t:home.faq.p_3}}</p>
+        </details>
+        <details name="faq" class="qa chamfer chamfer-sm">
+          <summary>{{t:home.faq.summary_2}}</summary>
+          <p>{{t:home.faq.p_4}}</p>
+        </details>
+        <details name="faq" class="qa chamfer chamfer-sm">
+          <summary>{{t:home.faq.summary_3}}</summary>
+          <p>{{t:home.faq.p_5}}</p>
+        </details>
+        <details name="faq" class="qa chamfer chamfer-sm">
+          <summary>{{t:home.faq.summary_4}}</summary>
+          <p>{{t:home.faq.p_6}}</p>
+        </details>
+        <details name="faq" class="qa chamfer chamfer-sm">
+          <summary>{{t:home.faq.summary_5}}</summary>
+          <p>{{t:home.faq.p_7}}</p>
+        </details>
+        <details name="faq" class="qa chamfer chamfer-sm">
+          <summary>{{t:home.faq.summary_6}}</summary>
+          <p>{{t:home.faq.p_8}}</p>
+        </details>
+        <details name="faq" class="qa chamfer chamfer-sm">
+          <summary>{{t:home.faq.summary_7}}</summary>
+          <p>{{t:home.faq.p_9}}</p>
+        </details>
+        <details name="faq" class="qa chamfer chamfer-sm">
+          <summary>{{t:home.faq.summary_8}}</summary>
+          <p>{{t:home.faq.p_10}}</p>
+        </details>
+      </div>
+
+      <!-- Корисні сторінки: заповнює праву частину поруч із вузькою колонкою питань (липкий блок; на мобільному йде під списком) -->
+      <aside class="faqside reveal" aria-labelledby="faqside-title">
+        <h3 id="faqside-title">{{t:home.faq.h3_1}}</h3>
+        <nav class="faqlinks" aria-label="{{a:home.faq.aria_1}}">
+          <a href="skilky-koshtuye-sait/" data-track="faq_link_cost"><b>{{t:home.faq.b_1}}</b><span>{{t:home.faq.span_1}}</span></a>
+          <a href="pershyi-ekran/" data-track="faq_link_first"><b>{{t:shared.repeat.b_1}}</b><span>{{t:home.faq.span_2}}</span></a>
+          <a href="pidtrymka-saitu/" data-track="faq_link_support"><b>{{t:home.faq.b_2}}</b><span>{{t:home.faq.span_3}}</span></a>
+          <a href="lending-dlya-reklamy/" data-track="faq_link_ads"><b>{{t:home.faq.b_3}}</b><span>{{t:home.faq.span_4}}</span></a>
+          <a href="keis-honor-code/" data-track="faq_link_case"><b>{{t:home.faq.b_4}}</b><span>{{t:home.faq.span_5}}</span></a>
+        </nav>
+        <p class="faqside__ask">{{t:home.faq.p_11}}</p>
+      </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ФОРМА: крок 1 – лише контакт (миттєва відправка; чипи ніш свідомо перенесені на крок 2, щоб не знижувати конверсію), крок 2 на екрані подяки -->
+  <section class="section section--deep" id="contact" aria-labelledby="contact-title">
+    <!-- Спільний «грандіозний» фон останнього блоку й підвалу: решітка, концентричні гексагони-«сигнал», світіння -->
+    <div class="finale__bg" aria-hidden="true">
+      <span class="finale__lattice"></span>
+      <svg class="finale__ripples" viewBox="0 0 1000 1000" focusable="false">
+        <polygon points="500,370 612.6,435 612.6,565 500,630 387.4,565 387.4,435"/>
+        <polygon points="500,280 690.5,390 690.5,610 500,720 309.5,610 309.5,390"/>
+        <polygon points="500,180 777.1,340 777.1,660 500,820 222.9,660 222.9,340"/>
+        <polygon points="500,70 872.4,285 872.4,715 500,930 127.6,715 127.6,285"/>
+        <polygon points="500,0 933,250 933,750 500,1000 67,750 67,250"/>
+      </svg>
+      <span class="finale__glow finale__glow--a"></span>
+      <span class="finale__glow finale__glow--b"></span>
+    </div>
+    <div class="wrap contact">
+      <div class="contact__copy reveal">
+        <h2 id="contact-title">{{t:home.contact.h2_1}}</h2>
+        <p class="contact__lead" data-queue-text="{{a:home.contact.attr_1}}">{{t:home.contact.p_1}}</p>
+        <p class="contact__direct">{{t:shared.contact.p_1}}</p>
+        <ul class="contact__facts">
+          <li><b>{{t:shared.contact.b_1}}</b><span>{{t:shared.contact.span_1}}</span></li>
+          <li><b data-queue-text="{days}">{{t:shared.contact.b_2}}</b><span>{{t:shared.contact.span_2}}</span></li>
+          <li><b>1</b><span>{{t:shared.contact.span_3}}</span></li>
+        </ul>
+      </div>
+
+      <div class="formwrap reveal">
+        <div class="formcard chamfer">
+          <div class="formcard__head"><span class="formcard__badge">{{t:shared.contact.span_4}}</span><p>{{t:shared.contact.p_2}}</p></div>
+          <form id="leadForm" novalidate>
+            <div class="field">
+              <label for="fName">{{t:shared.contact.label_1}}</label>
+              <div class="control">
+                <input id="fName" name="name" autocomplete="given-name" placeholder="{{a:shared.contact.hint_1}}">
+              </div>
+            </div>
+            <!-- Контакт: на мобільному перемикач «Telegram | Телефон» показує одне поле (js/site.js, data-mode); від 760 px обидва поля поруч з «або» -->
+            <div class="contact-pair" id="contactPair" data-mode="tg">
+              <div class="cswitch" role="group" aria-label="{{a:shared.contact.aria_1}}">
+                <span class="cswitch__lbl">{{t:shared.contact.span_5}}</span>
+                <div class="cswitch__track">
+                  <button type="button" class="cswitch__btn" data-cmode="tg" aria-pressed="true">{{t:shared.contact.button_1}}</button>
+                  <button type="button" class="cswitch__btn" data-cmode="ph" aria-pressed="false">{{t:shared.contact.button_2}}</button>
+                </div>
+              </div>
+              <div class="field field--tg">
+                <label for="fTelegram">{{t:shared.contact.button_1}}</label>
+                <div class="control">
+                  <input id="fTelegram" name="telegram" autocomplete="off" placeholder="@username">
+                </div>
+              </div>
+              <span class="contact-pair__or" aria-hidden="true">{{t:shared.contact.span_6}}</span>
+              <div class="field field--ph">
+                <label for="fPhone">{{t:shared.contact.button_2}}</label>
+                <div class="control">
+                  <div class="cc" id="cc">
+                    <button type="button" class="cc__btn" id="ccBtn" aria-haspopup="listbox" aria-expanded="false" aria-controls="ccList" aria-label="{{a:shared.contact.aria_2}}">
+                      <span class="flag flag--ua" id="ccFlag" aria-hidden="true"></span>
+                      <span id="ccCode">+380</span>
+                      <svg class="cc__chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg>
+                    </button>
+                    <ul class="cc__list" id="ccList" role="listbox" tabindex="-1" hidden aria-label="{{a:shared.contact.aria_3}}">
+                      <li role="option" data-code="+380" data-flag="ua" aria-selected="true"><span class="flag flag--ua" aria-hidden="true"></span>{{t:shared.contact.li_1}}</li>
+                      <li role="option" data-code="+48" data-flag="pl" aria-selected="false"><span class="flag flag--pl" aria-hidden="true"></span>{{t:shared.contact.li_2}}</li>
+                      <li role="option" data-code="+49" data-flag="de" aria-selected="false"><span class="flag flag--de" aria-hidden="true"></span>{{t:shared.contact.li_3}}</li>
+                      <li role="option" data-code="+34" data-flag="es" aria-selected="false"><span class="flag flag--es" aria-hidden="true"></span>{{t:shared.contact.li_4}}</li>
+                      <li role="option" data-code="+44" data-flag="gb" aria-selected="false"><span class="flag flag--gb" aria-hidden="true"></span>{{t:shared.contact.li_5}}</li>
+                      <li role="option" data-code="+1" data-flag="us" aria-selected="false"><span class="flag flag--us" aria-hidden="true"></span>{{t:shared.contact.li_6}}</li>
+                    </ul>
+                    <input type="hidden" id="fPhoneCode" value="+380">
+                  </div>
+                  <input id="fPhone" name="phone" type="tel" autocomplete="tel-national" inputmode="tel" placeholder="971234567">
+                </div>
+              </div>
+            </div>
+            <p class="field-error" id="fContactError" role="alert"></p>
+
+            <!-- Тариф: той самий вибір, що в hero і в блоці цін (js/site.js). Без вибору йде «не обрано» -->
+            <fieldset class="tpick">
+              <legend>{{t:shared.contact.legend_1}}</legend>
+              <button type="button" class="chip tpick__btn" data-pick="personal" aria-pressed="false"><span>{{t:shared.contact.span_7}}</span><span class="tpick__price">{{t:shared.contact.span_8}}</span></button>
+              <button type="button" class="chip tpick__btn" data-pick="fast" aria-pressed="false"><span>{{t:shared.contact.span_9}}</span><span class="tpick__price">{{t:shared.contact.span_10}}</span></button>
+            </fieldset>
+
+            <div class="hp" aria-hidden="true">
+              <label for="fWebsite">{{t:shared.contact.label_2}}</label>
+              <input id="fWebsite" name="website" type="text" tabindex="-1" autocomplete="off">
+            </div>
+
+            <label class="consent">
+              <input type="checkbox" id="fConsent" required>
+              <span>{{t:home.contact.span_1}}</span>
+            </label>
+            <p class="field-error" id="fConsentError" role="alert"></p>
+
+            <button type="submit" class="btn btn--primary btn--block" data-track="form_submit_click">{{t:shared.contact.button_3}}</button>
+            <p class="formcard__fine">{{t:shared.contact.p_3}}</p>
+          </form>
+
+          <div class="thanks" id="thanks" hidden tabindex="-1">
+            <h3>{{t:shared.contact.h3_1}}</h3>
+            <p>{{t:shared.contact.p_4}}</p>
+            <a class="btn btn--primary" id="thanksTelegram" href="{{v:contacts.telegram}}" target="_blank" rel="noopener" data-track="telegram_click_after_lead">{{t:shared.contact.a_1}}</a>
+
+            <form id="detailsForm" class="details" novalidate>
+              <h4>{{t:shared.contact.h4_1}}</h4>
+              <fieldset class="chips" aria-label="{{a:shared.contact.aria_4}}">
+                <legend>{{t:shared.contact.aria_4}}</legend>
+                <button type="button" class="chip" aria-pressed="false">{{t:shared.contact.button_4}}</button>
+                <button type="button" class="chip" aria-pressed="false">{{t:shared.contact.button_5}}</button>
+                <button type="button" class="chip" aria-pressed="false">{{t:shared.contact.button_6}}</button>
+                <button type="button" class="chip" aria-pressed="false">{{t:shared.contact.button_7}}</button>
+                <button type="button" class="chip" aria-pressed="false" id="chipOther">{{t:shared.contact.button_8}}</button>
+              </fieldset>
+              <div class="field" id="nicheOtherWrap" hidden>
+                <label for="fNicheOther">{{t:shared.contact.label_3}}</label>
+                <div class="control"><input id="fNicheOther" placeholder="{{a:shared.contact.hint_2}}"></div>
+              </div>
+              <fieldset class="chips" aria-label="{{a:shared.contact.aria_5}}">
+                <legend>{{t:shared.contact.aria_5}}</legend>
+                <button type="button" class="chip" data-group="ads" aria-pressed="false">{{t:shared.contact.button_9}}</button>
+                <button type="button" class="chip" data-group="ads" aria-pressed="false">{{t:shared.contact.button_10}}</button>
+                <button type="button" class="chip" data-group="ads" aria-pressed="false">{{t:shared.contact.button_11}}</button>
+              </fieldset>
+              <div class="field">
+                <label for="fLink">{{t:shared.contact.label_4}}</label>
+                <div class="control"><input id="fLink" placeholder="{{a:shared.contact.hint_3}}" inputmode="url"></div>
+              </div>
+              <button type="submit" class="btn btn--ghost btn--block">{{t:shared.contact.button_12}}</button>
+            </form>
+            <p class="details__done" id="detailsDone" hidden role="status">{{t:shared.contact.p_5}}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__row">
+    <div>
+      <div class="footer__top"><a class="footer__brand" href="#top" aria-label="{{a:home.footer.aria_1}}"><img src="img/logo.svg" alt="Vlad Pryhonov" width="111" height="38"></a><p class="footer__tagline">{{t:shared.footer.p_1}}</p></div>
+      <nav class="footer__pages footer__cols" aria-label="{{a:shared.footer.aria_1}}">
+        <div class="footer__col"><p class="footer__h">{{t:shared.footer.p_2}}</p><a href="/shvydkyi-tarif/">{{t:shared.footer.a_1}}</a><a href="/osobystyi-tarif/">{{t:shared.footer.a_2}}</a><a href="/pidtrymka-saitu/">{{t:shared.footer.a_3}}</a><a href="/skilky-koshtuye-sait/">{{t:shared.footer.a_4}}</a></div>
+        <div class="footer__col"><p class="footer__h">{{t:shared.footer.p_3}}</p><a href="/lending-dlya-reklamy/">{{t:shared.footer.a_5}}</a><a href="/sait-dlya-barbershopu/">{{t:shared.footer.a_6}}</a><a href="/sait-dlya-fitnes-trenera/">{{t:shared.footer.a_7}}</a></div>
+        <div class="footer__col"><p class="footer__h">{{t:shared.footer.p_4}}</p><a href="/pro-mene/">{{t:shared.footer.a_8}}</a><a href="/keis-honor-code/">{{t:shared.footer.a_9}}</a><a href="/pershyi-ekran/">{{t:shared.footer.a_10}}</a></div>
+      </nav>
+    </div>
+    <ul class="social" aria-label="{{a:shared.footer.aria_2}}">
+      <li><a href="{{v:contacts.telegram}}" target="_blank" rel="noopener" aria-label="Telegram" data-track="telegram_click"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 4L1.5 11l6 2.2L9.5 20l3-4 5 3.8z"/><path d="M7.5 13.2L17.5 6.5"/></svg></a></li>
+      <li><a href="{{v:contacts.instagram}}" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".9" fill="currentColor" stroke="none"/></svg></a></li>
+      <li><a href="{{v:contacts.threads}}" target="_blank" rel="noopener" aria-label="Threads"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 7.5c-1.333-3-3.667-4.5-7-4.5-5 0-8 2.5-8 9s3.5 9 8 9 7-3 7-5-1-5-7-5c-2.5 0-3 1.25-3 2.5 0 1.5 1 2.5 2.5 2.5 2.5 0 3.5-1.5 3.5-5s-2-4-3-4-1.833.333-2.5 1"/></svg></a></li>
+      <li><a href="{{v:contacts.linkedin}}?locale=uk" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 10v7M8 6.6v.01M12 17v-4.5a2.5 2.5 0 015 0V17M12 10v7"/></svg></a></li>
+    </ul>
+  </div>
+  <div class="wrap footer__fine">
+    <span>{{t:shared.footer.span_1}}</span>
+    <a href="privacy.html">{{t:shared.footer.a_11}}</a>
+  </div>
+</footer>
+
+<!-- Плаваюча кнопка Telegram (js/site.js показує її після hero й ховає біля форми) -->
+<a class="tg-float" id="tgFloat" href="{{v:contacts.telegram}}" target="_blank" rel="noopener" aria-label="{{a:home.page.aria_1}}" data-track="telegram_click_float">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 4L1.5 11l6 2.2L9.5 20l3-4 5 3.8z"/><path d="M7.5 13.2L17.5 6.5"/></svg>
+  <span class="tg-float__label">{{t:home.page.span_1}}</span>
+</a>
+
+<!-- Cookie-згода: GA4, Meta Pixel і Plerdy вантажаться лише після згоди й лише на бойовому домені (js/site.js). Дві кнопки однакової ваги -->
+<div class="cookie" id="cookieBar" role="region" aria-label="Cookie" hidden>
+  <p>{{t:home.page.p_1}}</p>
+  <div class="cookie__actions">
+    <button type="button" class="btn btn--ghost btn--sm" id="cookieDecline">{{t:shared.repeat_page.button_1}}</button>
+    <button type="button" class="btn btn--ghost btn--sm" id="cookieAccept">{{t:shared.repeat_page.button_2}}</button>
+  </div>
+</div>
+
+
+<script src="js/vendor/gsap.min.js" defer></script>
+<script src="js/queue.js?v=20261217b" defer></script>
+<script src="js/hero.js?v=20261217b" defer></script>
+<script src="js/case.js?v=20261217b" defer></script>
+<script src="js/site.js?v=20261217b" defer></script>
+
+<dialog class="lightbox" id="lightbox" aria-label="{{a:shared.repeat_page.aria_1}}">
+  <button class="lightbox__close" type="button" aria-label="{{a:shared.repeat_page.aria_2}}">&times;</button>
+  <img alt="">
+</dialog>
+<!-- статистику прибрано з навчальної копії -->
+</body>
+</html>

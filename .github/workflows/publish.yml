@@ -1,0 +1,51 @@
+# Збірка сайту на кнопку «Опублікувати» (admin-lab, spec/SPEC-publish.md). Копіюється в репозиторій сайту клієнта
+# скриптом scripts/pilot-export.mjs; руками там не правити. Секретів нема: функція впізнає збірку за токеном GitHub.
+name: publish
+run-name: publish ${{ inputs.publication }}
+on:
+  workflow_dispatch:
+    inputs:
+      publication:
+        description: номер публікації
+        required: true
+        type: string
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    env:
+      # лише через env: введене ніколи не потрапляє в рядок команди
+      PUBLICATION: ${{ inputs.publication }}
+      PUBLISH_DATA_URL: ${{ vars.PUBLISH_DATA_URL }}
+      OG_PYTHON: ${{ github.workspace }}/.venv/bin/python
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Python із Pillow (зафіксована версія й відбиток)
+        run: |
+          python3 -m venv .venv
+          .venv/bin/pip install --require-hashes --only-binary=:all: -r requirements.txt
+      - name: Зібрати
+        run: node scripts/ci-publish.mjs build
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: out
+      - uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+        id: deploy
+      - name: Звіт «вийшло»
+        if: success()
+        run: node scripts/ci-publish.mjs report done
+      - name: Звіт «не вийшло»
+        if: failure()
+        run: node scripts/ci-publish.mjs report failed
