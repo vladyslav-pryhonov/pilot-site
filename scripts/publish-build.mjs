@@ -62,7 +62,9 @@ export function staleValues(files, values, live, currency = '$') {
 }
 
 // Лишене людиною як є («інша сума») перевірці старих значень не показуємо: замість нього крапка, щоб сусіди не злиплись.
-export const withoutKept = (values) => Object.fromEntries(Object.entries(values).map(([key, v]) => [key, typeof v === 'string' ? v.replace(KEPT, '·') : v]));
+const blank = (v) => (typeof v === 'string' ? v.replace(KEPT, '·') : v);
+export const withoutKept = (values) => Object.fromEntries(Object.entries(values).map(([key, v]) => [key,
+  Array.isArray(v) ? v.map((item) => (item && typeof item === 'object' ? Object.fromEntries(Object.entries(item).map(([k, x]) => [k, blank(x)])) : item)) : blank(v)]));
 
 // Налаштування сайту клієнта (site/publish.json): де він живе. Підшлях (/pilot-site) і своя адреса переписуються
 // в готових файлах, шаблони лишаються тими самими. Без налаштування сайт збирається для кореня, як є.
@@ -102,7 +104,7 @@ export function buildPages(root, payload, { noindex = false, place = null, curre
   };
   const files = render(values);
   const hidden = withoutKept(values);
-  const stale = staleValues(Object.keys(values).some((key) => hidden[key] !== values[key]) ? render(hidden) : files, values, payload.live, currency);
+  const stale = staleValues(JSON.stringify(hidden) !== JSON.stringify(values) ? render(hidden) : files, values, payload.live, currency);
   if (stale.length) fail(`Лишились старі значення: ${stale.slice(0, 5).map((s) => `${s.value} (${s.page})`).join(', ')}`);
   return place ? new Map([...files].map(([name, text]) => [name, placeSite(text, place)])) : files;
 }

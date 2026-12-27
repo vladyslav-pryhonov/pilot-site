@@ -182,10 +182,42 @@ function linkedValues(fields, values) {
   return out;
 }
 
+// ---------- списки: відгуки, питання (spec/SPEC-lists.md) ----------
+// {{each:ключ}}перший пункт{{rest}}решта{{sep}}проміжок{{/each}}. Усередині пункту: {{i:поле}} текст, {{ij:поле}} рядок
+// JSON-LD, {{letter:поле}} перша літера, {{opt:поле}}…{{/opt}} частина, якої нема без значення.
+const EACH = /\{\{each:([a-z0-9_.]+)\}\}([\s\S]*?)\{\{\/each\}\}/g;
+const PIECE = /\{\{opt:([a-z0-9_]+)\}\}([\s\S]*?)\{\{\/opt\}\}|\{\{(i|ij|letter):([a-z0-9_]+)\}\}/g;
+
+function renderItem(template, item, sources) {
+  return template.replace(PIECE, (all, optional, inner, kind, field) => {
+    if (optional) return item[optional] ? renderItem(inner, item, sources) : '';
+    const value = item[field] ?? '';
+    if (typeof value !== 'string') throw new Error(`Пункт списку: «${field}» не текст`);
+    if (kind === 'ij') return escapeJson(resolve(value, sources));
+    if (kind === 'letter') return escapeText(Array.from(resolve(value, sources).trim())[0]?.toUpperCase() ?? '');
+    return literal(value, sources, escapeText);
+  });
+}
+
+function renderList(key, body, values, sources) {
+  const list = values[key];
+  if (!Array.isArray(list)) throw new Error(`Немає значення для списку ${key}`);
+  const [shapes, sep = ''] = body.split('{{sep}}');
+  const [first, rest = first] = shapes.split('{{rest}}');
+  return list.map((item, i) => renderItem(i ? rest : first, item, sources)).join(sep);
+}
+
 export function renderPage(template, fields, own, sources = {}) {
   const byKey = new Map(fields.map((f) => [f.key, f]));
   const values = linkedValues(fields, own);
-  return template.replace(MARK, (all, kind, key, format) => {
+  // шаблон ділиться на звичайні шматки й списки: вставлене з пунктів удруге не читається
+  const parts = template.split(EACH);
+  let out = renderPart(parts[0]);
+  for (let i = 1; i < parts.length; i += 3) out += renderList(parts[i], parts[i + 1], values, sources) + renderPart(parts[i + 2]);
+  return out;
+
+  function renderPart(part) {
+  return part.replace(MARK, (all, kind, key, format) => {
     if (kind === 'v') return escapeAttr(formatRef(key, format ?? '', sources));
     if (kind === 'q') return escapeQuoted(formatRef(key, format ?? '', sources));
     if (kind === 'l') return formatRef(key, format ?? '', sources).replace(/[\r\n\u2028\u2029]+/g, ' ');
@@ -211,4 +243,5 @@ export function renderPage(template, fields, own, sources = {}) {
     const text = resolve(valueOf(values, key), sources);
     return kind === 'a' ? escapeAttr(text) : escapeJson(text);
   });
+  }
 }
