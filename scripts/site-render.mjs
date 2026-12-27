@@ -3,15 +3,20 @@
 //   {{t:ключ}} текст, {{a:ключ}} атрибут, {{j:ключ}} рядок JSON-LD: значення текстового поля.
 //   {{v:посилання|формат}} HTML, {{q:…}} усередині рядка JSON чи JavaScript, {{n:…}} число, {{l:…}} звичайний текст (llms.txt):
 //   значення з одного джерела (ціна, строк, контакт, абонемент).
+//   {{s:ключ|sq}}, {{s:ключ|dq}} значення поля всередині рядка JavaScript в одинарних чи подвійних лапках.
 //   {{o:картинка}} назва картинки для соцмереж: залежить від значень на ній (scripts/og-cards.mjs).
 //   {{m:місце|wШирина}} файл фото в цьому місці, {{m:місце|h}} його висота (scripts/media-slots.mjs).
 // Посилання в тексті поля має вигляд {price.fast.landing} чи {terms.fast_days|dw-g}.
 // Оформлення в тексті ({1}…{/1}, {2/}) це посилання на теги з опису поля: людина може їх переставити чи прибрати,
 // але не може дописати новий тег чи атрибут.
 
-const MARK = /\{\{([tajvqnlom]):([a-z0-9_.]+)(?:\|([a-z0-9-]+))?\}\}/g;
+const MARK = /\{\{([tajvqnloms]):([a-z0-9_.]+)(?:\|([a-z0-9-]+))?\}\}/g;
 const TOKEN = /\{(\/?)(\d+)(\/?)\}/g;
 export const REF = /\{((?:price|terms|contacts|plan)(?:\.[a-z0-9_]+)+)(?:\|([a-z-]+))?\}/g;
+
+// «Це інша сума» (spec/SPEC-studio-finish.md): людина сказала, що тут не наше значення. На сайт іде сам текст.
+export const KEPT = /\{=([^{}]{1,200})\}/g;
+const PART = new RegExp(`${KEPT.source}|${REF.source}`, 'g');
 
 const escapeText = (value) => value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\u00a0/g, '&nbsp;');
 const escapeAttr = (value) => escapeText(value).replace(/"/g, '&quot;');
@@ -19,6 +24,14 @@ const escapeAttr = (value) => escapeText(value).replace(/"/g, '&quot;');
 const escapeJson = (value) => JSON.stringify(value).replace(/</g, '\\u003c');
 // Усередині вже відкритих лапок JSON чи JavaScript (будь-яких): усе небезпечне як \uXXXX, це читають обидві мови.
 const escapeQuoted = (value) => value.replace(/[\\'"`<>&\n\r\u2028\u2029]/g, (c) => `\\u${c.charCodeAt(0).toString(16).padStart(4, '0')}`);
+
+// Значення поля всередині рядка скрипта: екрануємо лише те, що може вийти з рядка чи з тега <script>, тож
+// звичайний напис (з апострофом у подвійних лапках) лишається знак у знак.
+const escapeScript = (value, quote) => value.replace(/[\\\n\r\u2028\u2029<>]|['"]/g, (c) => {
+  if (c === '\\') return '\\\\';
+  if (c === '"' || c === "'") return (c === '"') === (quote === 'dq') ? `\\${c}` : c;
+  return `\\u${c.charCodeAt(0).toString(16).padStart(4, '0')}`;
+});
 
 // ---------- джерела значень і їхній вигляд ----------
 const plural = (n, [one, few, many]) => {
@@ -49,6 +62,7 @@ export function formatRef(key, format, sources) {
   if (kind === 'money' || kind === 'count') {
     if (!Number.isInteger(raw) || raw < 0) bad();
     if (format === 'num') return String(raw);
+    if (kind === 'money' && format === 'sp') return String(raw).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');   // «3 200», як пишуть у гривнях
     if (kind === 'money') return format === '' ? `$${raw}` : bad();
     if (format === '') return String(raw);
     return Object.hasOwn(WORDS, format) ? plural(raw, WORDS[format]) : bad();
@@ -76,11 +90,15 @@ export function formatRef(key, format, sources) {
   return format === 'nick' ? nick : bad();
 }
 
+// Ціна, строк чи контакт, а не напис сторінки з такою самою назвою: «contacts.phone» так, а «contacts.page.h1_1»
+// (текст на сторінці «Контакти») ні. Ціни й строки в базі це числа, написи рядки.
+const isValue = (key, value) => (key.startsWith('contacts.') ? /^contacts\.[a-z0-9_]+$/.test(key) : /^(price|terms)\./.test(key) && typeof value !== 'string');
+
 // Значення з бази -> джерела для посилань. Абонементи нумеруються за порядком, як картки на сайті.
 export function sourcesFrom(values) {
   const out = {};
   for (const [key, value] of Object.entries(values)) {
-    if (/^(price|terms|contacts)\./.test(key) && value !== null && value !== undefined) out[key] = value;
+    if (value !== null && value !== undefined && isValue(key, value)) out[key] = value;
   }
   (values['support.plans'] ?? []).forEach((plan, i) => {
     for (const part of ['name', 'price', 'hours', 'response']) out[`plan.${i + 1}.${part}`] = plan[part];
@@ -92,8 +110,8 @@ export function sourcesFrom(values) {
 function literal(text, sources, escape) {
   let out = '';
   let at = 0;
-  for (const m of text.matchAll(REF)) {
-    out += escape(text.slice(at, m.index)) + escape(formatRef(m[1], m[2] ?? '', sources));
+  for (const m of text.matchAll(PART)) {
+    out += escape(text.slice(at, m.index)) + escape(m[1] ?? formatRef(m[2], m[3] ?? '', sources));
     at = m.index + m[0].length;
   }
   return out + escape(text.slice(at));
@@ -185,6 +203,10 @@ export function renderPage(template, fields, own, sources = {}) {
     }
     const field = byKey.get(key);
     if (!field) throw new Error(`Шаблон посилається на невідоме поле ${key}`);
+    if (kind === 's') {
+      if (format !== 'sq' && format !== 'dq') throw new Error(`Невідомі лапки для поля ${key}`);
+      return escapeScript(resolve(valueOf(values, key), sources), format);
+    }
     if (kind === 't') return renderText(valueOf(values, key), field.tokens, values, sources);
     const text = resolve(valueOf(values, key), sources);
     return kind === 'a' ? escapeAttr(text) : escapeJson(text);

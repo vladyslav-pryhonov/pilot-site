@@ -50,7 +50,7 @@ if (photo) {
 } else if (sources['photo.hero']) throw new Error('У значеннях вибране своє головне фото: вкажіть його файл через --photo');
 const largest = json(new URL('../site/media.json', import.meta.url)).find((s) => s.id === 'hero').files.reduce((a, b) => (b.w > a.w ? b : a));
 // спершу всі тексти: негодяще значення зупиняє до того, як намальовано хоч одну картинку
-const jobs = cards.map((card) => ({ file: imageName(card, sources), kind: card.kind, text: cardTexts(card, sources), ...(photo && card.kind === 'cover' ? { photo: resolve(photo), size: [largest.w, largest.h] } : {}) }));
+const jobs = cards.map((card) => ({ file: imageName(card, sources), kind: card.kind, text: cardTexts(card, sources), ...(card.kind === 'cover' ? { image: card.image } : { domain: card.domain }), ...(photo && card.kind === 'cover' ? { photo: resolve(photo), size: [largest.w, largest.h] } : {}) }));
 
 const tmp = mkdtempSync(join(tmpdir(), 'og-jobs-'));
 try {

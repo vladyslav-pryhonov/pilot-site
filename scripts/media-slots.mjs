@@ -36,3 +36,34 @@ export function withMedia(slots, sources, chosen = {}) {
   }
   return out;
 }
+
+// Замість назви файлу мітка місця, щоб заміна дійшла до кожної сторінки. Фото, якого нема в описі, людина поміняти
+// не змогла б, тож на ньому зупиняємось.
+export function linkPhotos(source, page, slots) {
+  const photos = new Map(slots.flatMap((s) => s.files.map((f) => [f.file, `{{m:${s.id}|w${f.w}}}`])));
+  return source.replace(/(img\/)((?:[a-z0-9_-]+\/)?[a-z0-9_-]+\.webp)/g, (all, dir, file) => {
+    if (!photos.has(file)) throw new Error(`${page}: фото ${file} нема в описі місць (media.json)`);
+    return dir + photos.get(file);
+  });
+}
+
+// Описка в описі місць не має дійти до бази й сайту: назва місця стає шляхом у сховищі (правило 021), а ширина
+// частиною назви файлу, тож у межах місця вона мусить бути своя.
+export function checkSlots(slots) {
+  const bad = (slot, why) => { throw new Error(`Опис місць фото, «${slot?.id}»: ${why}`); };
+  const size = (n) => Number.isInteger(n) && n >= 10 && n <= 9999;
+  const ids = new Set();
+  const names = new Set();
+  for (const slot of slots) {
+    if (!/^[a-z][a-z0-9_]{0,39}$/.test(slot.id ?? '') || ids.has(slot.id)) bad(slot, 'недобра чи повторена назва місця');
+    ids.add(slot.id);
+    if (!Array.isArray(slot.files) || slot.files.length < 1 || slot.files.length > 6) bad(slot, 'файлів має бути від 1 до 6');
+    if (new Set(slot.files.map((f) => f.w)).size !== slot.files.length) bad(slot, 'два файли однакової ширини');
+    for (const f of slot.files) {
+      if (!size(f.w) || !size(f.h)) bad(slot, `недобрий розмір ${f.file}`);
+      if (typeof f.file !== 'string' || names.has(f.file)) bad(slot, `файл ${f.file} уже в іншому місці`);
+      names.add(f.file);
+    }
+  }
+  return slots;
+}

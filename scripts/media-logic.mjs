@@ -25,6 +25,13 @@ export function checkFile(head, size) {
 
 const largest = (slot) => slot.files.reduce((a, b) => (b.w > a.w ? b : a));
 
+// Файли місця з іншими пропорціями, ніж у найбільшого (картка й обкладинка одного фото): кожному свій кадр.
+export function oddFiles(slot) {
+  if (slot.kind !== 'photo') return [];
+  const top = largest(slot);
+  return slot.files.filter((f) => Math.abs((f.w / f.h) / (top.w / top.h) - 1) > 0.01);
+}
+
 // picture: { width, height, transparent, box } де box це непрозора частина.
 // Малі фото не відхиляємо: їх розтягуємо під місце, а екран попереджає про можливу розмитість.
 export function checkPicture(slot, frames, picture) {

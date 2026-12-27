@@ -60,7 +60,7 @@ h1 em{font-style:normal;color:#02B16E}
 
 PAGE_BODY = '''<div class="bg"></div><div class="lat"></div><div class="wrap">
 <img src="@F@/img/logo.svg" alt="">
-<div><h1>%(l1)s <em>%(l2)s</em></h1><div class="url">pryhonov.com</div></div>
+<div><h1>%(l1)s <em>%(l2)s</em></h1><div class="url">%(domain)s</div></div>
 <div class="row"><div class="sub">%(sub)s</div><div class="price">%(price)s</div></div>
 </div>'''
 
@@ -125,19 +125,27 @@ def page_html(job, assets):
     """Готовий HTML однієї картинки. Кожен рядок із jobs.json екранується; більше нічого ззовні сюди не потрапляє."""
     esc = lambda s: html.escape(str(s), quote=True).replace('від $', 'від\u00a0$')
     text = job['text']
+    photo = ''
     if job['kind'] == 'cover':
+        if job.get('photo'):
+            photo = pathlib.Path(job['photo']).as_uri()
+        else:
+            # звичне фото обкладинки лежить у теці сайту; його назва це дані (og.json), а не довільний шлях
+            if not re.fullmatch(r'img/[a-z0-9-]+\.(webp|png)', job['image']):
+                raise ValueError('недобра назва фото обкладинки: %r' % job['image'])
+            photo = assets + '/' + job['image']
         values = {k: esc(text[k]) for k in ('kicker', 'l1', 'l2', 'l3', 'sub')}
         values['chips'] = ''.join('<div class="chip"><span>%s</span></div>' % esc(c) for c in text['chips'])
         css, body, fit = COVER_CSS, COVER_BODY, COVER_FIT
     elif job['kind'] == 'page':
         values = {k: esc(text[k]) for k in ('l1', 'l2', 'price', 'sub')}
+        values['domain'] = esc(job['domain'])
         css, body, fit = PAGE_CSS, PAGE_BODY, PAGE_FIT
     else:
         raise ValueError('невідомий вид картинки: %r' % job['kind'])
     # один прохід по шаблону: підставлене вдруге не читається. Тож «@F@» у написі лишається написом,
     # а «%D0…» з адреси теки з кирилицею не плутається з міткою значення
-    known = {'@F@': assets, '@HEX@': HEX,
-             '@PHOTO@': pathlib.Path(job['photo']).as_uri() if job.get('photo') else assets + '/img/vlad-928.webp'}
+    known = {'@F@': assets, '@HEX@': HEX, '@PHOTO@': photo}
     fill = lambda s: re.sub(r'@F@|@HEX@|@PHOTO@|%\((\w+)\)s', lambda m: values[m[1]] if m[1] else known[m[0]], s)
     return ('<!doctype html><html><head><meta charset="utf-8">'
             '<meta http-equiv="Content-Security-Policy" content="%s"><style>%s</style></head><body>%s'

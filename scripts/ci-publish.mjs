@@ -52,7 +52,8 @@ async function build() {
   writeFileSync('work/payload.json', JSON.stringify(payload));
   await download(photos, 'work/photos');
   const script = fileURLToPath(new URL('publish-build.mjs', import.meta.url));
-  const run = spawnSync(process.execPath, [script, 'work/payload.json', 'assets', 'work/photos', 'out'], { encoding: 'utf8' });
+  // де лежать файли сайту: у навчальній копії assets/, у справжнього сайту корінь репозиторію (SITE_DIR=..)
+  const run = spawnSync(process.execPath, [script, 'work/payload.json', process.env.SITE_DIR || 'assets', 'work/photos', 'out'], { encoding: 'utf8' });
   process.stdout.write(run.stdout ?? '');
   if (run.status !== 0) {
     const reason = (run.stderr ?? '').trim().split('\n')[0].slice(0, 400) || 'Збірка не вдалась';
